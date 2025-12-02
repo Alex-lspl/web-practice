@@ -1,1 +1,71 @@
-// ваш код
+.header {
+    background-color: #121517;
+    height: 100px;
+
+  .container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 100%;
+
+  }
+  &__logo {
+    font-size: 1.5rem;
+    font-weight: 700;
+    text-decoration: none;
+    color: #f70000;
+  }
+  &__list {
+    display: flex;
+    gap: 2rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  &__link {
+    font-size: 1.5em;
+    text-decoration: none;
+    color: #fff;
+    font-weight: 500;
+    transition: color 0.2s;
+    &:hover {
+      color: #35C66B;
+    }
+  }
+  &__nav {
+    @include small-tablet {
+      max-height: 200px;
+      position: fixed;
+      top: 70px;
+      right: -100%;
+      width: 80%;
+      max-width: 300px;
+      height: calc(100vh - 70px);
+    background: url("../img/bg_menu.svg");
+    background-position: right;
+    background-size: 300px;
+    background-repeat: no-repeat;
+      transition: right 0.2s ease;
+      box-shadow: -2px 0 20px #35c66a1f;
+
+      &.menu--active {
+        right: 0;
+      }
+
+      .header__list {
+        flex-direction: column;
+        padding: 2rem 1rem;
+      }
+    }
+  }
+
+  .burger {
+    @include burger;
+    display: none;
+
+    @include small-tablet {
+      display: block;
+    }
+  }
+
+}
